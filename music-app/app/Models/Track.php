@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Track extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'uid',
         'title',

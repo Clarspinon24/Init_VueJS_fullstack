@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Track extends Model
 {
     use HasFactory;
+
     protected $fillable = [
-        'uid',
+        'uuid',
         'title',
         'artist',
         'music',
@@ -17,4 +18,14 @@ class Track extends Model
         'display',
         'play_count',
     ];
+
+    
+    public function getRouteKeyName() {
+        return 'uuid';
+    }
+
+    public function playlists() : belongsToMany {
+        return $this->belongsToMany(Playlist::class);
+    }
+
 }

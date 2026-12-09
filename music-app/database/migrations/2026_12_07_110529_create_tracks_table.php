@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('tracks', function (Blueprint $table) {
             $table->id();
-            $table->string('uid')->unique();
+            $table->string('uuid')->unique();
             $table->string('title');
             $table->string('artist');
             $table->string('music');

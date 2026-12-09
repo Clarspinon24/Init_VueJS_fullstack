@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\TrackController;
+use App\Http\Controllers\PlaylistController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -24,8 +25,13 @@ Route::middleware([
     })->name('dashboard');
 });
 
+Route::prefix('tracks')->name('tracks.')->group(function(){
+    Route::get('/', [TrackController::class, 'index'])->name('index');
+    Route::post('/', [TrackController::class, 'store'])->name('store');
+    Route::get('/create', [TrackController::class, 'create'])->name('create');
+    Route::get('/{track}/edit', [TrackController::class, 'edit'])->name('edit');
+    Route::put('/{track}', [TrackController::class, 'update'])->name('update');
+    Route::delete('/{track}', [TrackController::class, 'destroy'])->name('destroy');
+});
 
-
-Route::get('/index', [TrackController::class, 'index'])->name('index');
-
-Route::get('/tracks', [TrackController::class, 'index'])->name('tracks.index');
+Route::resource('playlist', PlaylistController::class);

@@ -44,7 +44,7 @@ class ApiKeyController extends Controller
 
         return redirect()
             ->route('api-keys.index')
-            ->with('plainTextKey', $Key);
+            ->with('VisibleKey', $Key);
     }
 
         /**

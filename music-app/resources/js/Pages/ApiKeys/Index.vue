@@ -10,15 +10,14 @@
             <Link v-if="$page.props.isAdmin" :href="route('api-keys.edit', api.uuid)">Modifier</Link>
             <Link v-if="$page.props.isAdmin" :href="route('api-keys.destroy', api.uuid)" method="delete" as="button">Supprimer</Link>
     </div>
-
-    <div v-if="$page.props.flash?.plainTextKey" class="rounded bg-yellow-100 p-4 mb-4">
-    <p class="font-medium">Copiez cette clef maintenant, elle ne sera plus affichée :</p>
-    <code class="break-all">{{ $page.props.flash.plainTextKey }}</code>
-    <button type="button" class="ml-2 underline"
-            @click="navigator.clipboard.writeText($page.props.flash.plainTextKey)">
-        Copier
-    </button>
-</div>
+    <div v-if="$page.props.flash?.VisibleKey" class="rounded bg-yellow-100 p-4 mb-4">
+        <p class="font-medium">Copiez cette clef maintenant, elle ne sera plus affichée :</p>
+        <code class="break-all">{{ $page.props.flash.VisibleKey }}</code>
+        <button type="button" class="ml-2 underline" @click="copy($page.props.flash.VisibleKey)">
+            Copier
+        </button>
+    </div>
+    
         </template>
         <template #action>
             <Link
@@ -44,5 +43,10 @@ export default {
         MusicLayout,
         Link,
     },
+    methods: {
+    copy(text) {
+        navigator.clipboard.writeText(text)
+    },
+},
 };
 </script>

@@ -30,8 +30,8 @@
         >
             ▶
         </button>
-        <Link class="" :href="route('tracks.edit', {track: track})">Modifier</Link>
-        <Link class="" :href="route('tracks.destroy', {track: track})" method="delete" as="button">Supprimer</Link>
+        <Link v-if="$page.props.isAdmin" class="" :href="route('tracks.edit', {track: track})">Modifier</Link>
+        <Link  v-if="$page.props.isAdmin" class="" :href="route('tracks.destroy', {track: track})" method="delete" as="button">Supprimer</Link>
     </div>
 </template>
 

@@ -25,7 +25,7 @@ class Playlist extends Model
     }
 
     public function tracks(): belongsToMany {
-        return $this->belongsToMany(Track::class);
+        return $this->belongsToMany(Track::class)->withPivot('plays_count')->withTimestamps();
     }
 }
 

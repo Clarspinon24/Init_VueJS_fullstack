@@ -8,7 +8,7 @@ import ConfirmationModal from '@/Components/ConfirmationModal.vue';
 import DangerButton from '@/Components/DangerButton.vue';
 import DialogModal from '@/Components/DialogModal.vue';
 import FormSection from '@/Components/FormSection.vue';
-import InputError from '@/Components/InputError.vue';
+import InputError from '@/Components/InputError.vue'; 
 import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
@@ -73,20 +73,15 @@ const deleteApiToken = () => {
 </script>
 
 <template>
-    <div>
+    <div >
         <!-- Generate API Token -->
         <FormSection @submitted="createApiToken">
-            <template #title>
-                Create API Token
-            </template>
 
-            <template #description>
-                API tokens allow third-party services to authenticate with our application on your behalf.
-            </template>
 
             <template #form>
                 <!-- Token Name -->
                 <div class="col-span-6 sm:col-span-4">
+                    <h2>Créer un API Token</h2>
                     <InputLabel for="name" value="Name" />
                     <TextInput
                         id="name"

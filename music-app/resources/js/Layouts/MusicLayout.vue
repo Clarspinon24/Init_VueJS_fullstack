@@ -16,16 +16,43 @@
                             class="rounded-md px-3 py-2 text-sm font-medium"
                             :class="[route().current().includes('tracks.') ? 'text-white' : 'text-gray-500']"
                         >Mes musiques</Link>
+
+                        <Link
+                            v-if="$page.props.auth.user"
+                            :href="route('playlists.index')"
+                            class="rounded-md px-3 py-2 text-sm font-medium"
+                            :class="[route().current().includes('playlists.') ? 'text-white' : 'text-gray-500']"
+                        >Mes playlists</Link>
+
+                        
+                        <Link
+                            v-if="$page.props.auth.user"
+                            :href="route('api-keys.index')"
+                            class="rounded-md px-3 py-2 text-sm font-medium"
+                            :class="[route().current().includes('api-keys.') ? 'text-white' : 'text-gray-500']"
+                        >Mes clefs api</Link>
+
+                        
                     </div>
+
+                    
                     </div>
                 </div>
-                <div class="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-                    Connexion
-                </div>
+                    <Link
+                            v-if="!$page.props.auth.user"
+                            :href="route('login')"
+                            class="rounded-md px-3 py-2 text-sm font-medium text-white"
+                        >Login</Link>
+                    <Link
+                            v-if="$page.props.auth.user"
+                            :href="route('logout')"
+                            method="post"
+                            class="rounded-md px-3 py-2 text-sm font-medium text-white"
+                        >Logout</Link>
                 </div>
             </div>
         </nav>
-
+        {{ $page.props.auth.user }}
         <div class="px-16">
             <div class="flex justify-between items-center">
                 <h4 class="text-3xl font-bold my-8">

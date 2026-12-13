@@ -67,7 +67,13 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-    public function playlists(): HasMany{
-        return $this->hasMany(Playlist::class);
+    public function apiKeys()
+    {
+        return $this->hasMany(\App\Models\ApiKey::class);
+    }
+
+    public function playlists()
+    {
+        return $this->hasMany(\App\Models\Playlist::class);
     }
 }

@@ -36,9 +36,6 @@ Route::middleware([
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/api-keys', [ApiKeyController::class, 'index'])->name('api-keys.index');
-    Route::get('/api-keys/create', [ApiKeyController::class, 'create'])->name('api-keys.create');
-    Route::post('/api-keys', [ApiKeyController::class, 'store'])->name('api-keys.store');
-    Route::patch('/api-keys/{apiKey}', [ApiKeyController::class, 'update'])->name('api-keys.update');
-    Route::delete('/api-keys/{apiKey}', [ApiKeyController::class, 'destroy'])->name('api-keys.destroy');
+    Route::resource('api-keys', ApiKeyController::class)
+    ->parameters(['api-keys' => 'apiKey']);
 });

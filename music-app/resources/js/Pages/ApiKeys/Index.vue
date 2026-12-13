@@ -7,10 +7,18 @@
                 :key="api.uuid"
             >
                 {{ api.name }}  
-            <Link v-if="$page.props.isAdmin" class="" :href="route('api-keys.update', {apike: api})">Modifier</Link>
-            <Link  v-if="$page.props.isAdmin" class="" :href="route('api-keys.destroy', {api: api})" method="delete" as="button">Supprimer</Link>
-            </div>
-    
+            <Link v-if="$page.props.isAdmin" :href="route('api-keys.edit', api.uuid)">Modifier</Link>
+            <Link v-if="$page.props.isAdmin" :href="route('api-keys.destroy', api.uuid)" method="delete" as="button">Supprimer</Link>
+    </div>
+
+    <div v-if="$page.props.flash?.plainTextKey" class="rounded bg-yellow-100 p-4 mb-4">
+    <p class="font-medium">Copiez cette clef maintenant, elle ne sera plus affichée :</p>
+    <code class="break-all">{{ $page.props.flash.plainTextKey }}</code>
+    <button type="button" class="ml-2 underline"
+            @click="navigator.clipboard.writeText($page.props.flash.plainTextKey)">
+        Copier
+    </button>
+</div>
         </template>
         <template #action>
             <Link

@@ -41,6 +41,10 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
             ],
             'isAdmin' => $request->user()?->admin,
+
+            'flash' => [
+                'VisibleKey' => fn () => $request->session()->get('VisibleKey'),
+            ],
         ];
     }
 }

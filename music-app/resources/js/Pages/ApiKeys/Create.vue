@@ -12,10 +12,10 @@
                             type="text"
                             name="title" 
                             v-model="form.name"
-                            :class="{ 'border-red-500': form.errors.title }"
+                            :class="{ 'border-red-500': form.errors.name }"
                             placeholder="Titre">
                 </div>
-                <div class="text-red-500 text-sm">{{ form.errors.title }}</div>
+                <div class="text-red-500 text-sm">{{ form.errors.name}}</div>
 
 
                 <button  class="rounded-md bg-indigo-600 px-4 py-2.5 text-sm font-medium leading-5 text-white hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500"

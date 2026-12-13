@@ -47,6 +47,23 @@ class ApiKeyController extends Controller
             ->with('plainTextKey', $Key);
     }
 
+        /**
+     * Display the specified resource.
+     */
+    public function show(Playlist $playlist)
+    {
+        //
+    }
+
+    public function edit(Request $request, ApiKey $apiKey)
+    {
+    abort_unless($apiKey->user_id === $request->user()->id, 403);
+
+    return Inertia::render('ApiKeys/Edit', [
+        'apiKey' => $apiKey->only('uuid', 'name'),
+    ]);
+}
+
     public function update(Request $request, ApiKey $apiKey)
     {
         abort_unless($apiKey->user_id === $request->user()->id, 403);
